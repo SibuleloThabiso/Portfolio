@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sibulelo Thabiso Ndlovu — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;
+  --accent:#00e5a0;--accent2:#7c6bff;--accent3:#ff6b6b;
+  --text:#f0efe8;--muted:#888880;
+  --border:rgba(255,255,255,0.08);--card-bg:rgba(255,255,255,0.04);
+  --mono:'Space Mono',monospace;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;font-size:16px}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2.5rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:0.05em}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:12px;color:var(--muted);text-decoration:none;font-family:var(--mono);letter-spacing:0.03em;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 4rem 4rem;position:relative;overflow:hidden}
+.glow1{position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(124,107,255,0.12) 0%,transparent 70%);pointer-events:none}
+.glow2{position:absolute;bottom:0;left:20%;width:400px;height:400px;background:radial-gradient(circle,rgba(0,229,160,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:920px;position:relative;z-index:1}
+.hero-tag{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem}
+.hero-tag::before{content:'';display:inline-block;width:32px;height:1px;background:var(--accent)}
+h1.hero-name{font-family:var(--mono);font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:700;line-height:1.1;letter-spacing:-0.02em;margin-bottom:0.75rem}
+h1.hero-name span{color:var(--accent2)}
+.hero-sub{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:0.75rem;letter-spacing:0.05em}
+.hero-title{font-size:1.05rem;color:var(--muted);font-weight:300;margin-bottom:2rem;max-width:560px;line-height:1.8}
+.hero-pills{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:1.75rem}
+.pill{font-family:var(--mono);font-size:11px;padding:5px 14px;border:1px solid var(--accent2);color:var(--accent2);border-radius:100px;letter-spacing:0.04em;display:inline-flex;align-items:center;gap:6px}
+.pill.green{border-color:var(--accent);color:var(--accent)}
+.pill.red{border-color:var(--accent3);color:var(--accent3)}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:12px;padding:11px 22px;border-radius:4px;text-decoration:none;letter-spacing:0.08em;transition:all 0.2s;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:var(--accent);color:#0a0a0f;font-weight:700}
+.btn-primary:hover{background:#00ffb2;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+section{padding:5.5rem 4rem;max-width:1120px;margin:0 auto}
+.section-label{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.5rem}
+h2.section-title{font-family:var(--mono);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin-bottom:2.75rem;color:var(--text)}
+.divider{width:100%;height:1px;background:var(--border);max-width:1120px;margin:0 auto}
+
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:4rem;align-items:start}
+.about-text p{color:var(--muted);font-size:0.97rem;margin-bottom:1rem;line-height:1.85}
+.about-text p strong{color:var(--text)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:1.25rem}
+.stat-num{font-family:var(--mono);font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:0.3rem}
+.stat-label{font-size:11px;color:var(--muted);font-family:var(--mono);letter-spacing:0.04em}
+.ukzn-badge{display:flex;align-items:center;gap:10px;margin-top:1rem;padding:12px 16px;background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.15);border-radius:10px}
+.ukzn-badge i{font-size:20px;color:var(--accent)}
+.ukzn-text{font-size:13px;color:var(--muted)}
+.ukzn-text strong{color:var(--text);display:block;font-size:14px}
+
+.interests-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:3rem}
+.interest-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:1.75rem;transition:all 0.3s;position:relative;overflow:hidden}
+.interest-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px}
+.interest-card.ai::before{background:var(--accent2)}
+.interest-card.sw::before{background:var(--accent)}
+.interest-card.cy::before{background:var(--accent3)}
+.interest-card:hover{transform:translateY(-3px)}
+.interest-card:hover.ai{border-color:rgba(124,107,255,0.3)}
+.interest-card:hover.sw{border-color:rgba(0,229,160,0.3)}
+.interest-card:hover.cy{border-color:rgba(255,107,107,0.3)}
+.int-icon{font-size:28px;margin-bottom:1rem;display:block}
+.int-icon.ai{color:var(--accent2)}
+.int-icon.sw{color:var(--accent)}
+.int-icon.cy{color:var(--accent3)}
+.interest-card h3{font-family:var(--mono);font-size:13px;font-weight:700;margin-bottom:0.6rem;color:var(--text)}
+.interest-card p{font-size:12.5px;color:var(--muted);line-height:1.7}
+.relevant-courses{margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.4rem}
+.course-tag{font-family:var(--mono);font-size:10px;padding:2px 9px;border-radius:4px;border:1px solid}
+.course-tag.ai{background:rgba(124,107,255,0.1);color:var(--accent2);border-color:rgba(124,107,255,0.25)}
+.course-tag.sw{background:rgba(0,229,160,0.08);color:var(--accent);border-color:rgba(0,229,160,0.2)}
+.course-tag.cy{background:rgba(255,107,107,0.08);color:var(--accent3);border-color:rgba(255,107,107,0.2)}
+
+.achieve-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+.achieve-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:1.6rem;position:relative;overflow:hidden;transition:border-color 0.3s,transform 0.2s}
+.achieve-card:hover{transform:translateY(-2px)}
+.achieve-card:hover.green{border-color:rgba(0,229,160,0.3)}
+.achieve-card:hover.purple{border-color:rgba(124,107,255,0.3)}
+.achieve-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;border-radius:0}
+.achieve-card.green::before{background:var(--accent)}
+.achieve-card.purple::before{background:var(--accent2)}
+.achieve-icon{font-size:24px;margin-bottom:0.9rem;display:block}
+.achieve-card.green .achieve-icon{color:var(--accent)}
+.achieve-card.purple .achieve-icon{color:var(--accent2)}
+.achieve-card h3{font-family:var(--mono);font-size:13px;font-weight:700;margin-bottom:0.4rem;color:var(--text)}
+.achieve-card p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.achieve-badge{display:inline-block;margin-top:0.7rem;font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:100px}
+.achieve-badge.green{border:1px solid rgba(0,229,160,0.4);color:var(--accent)}
+.achieve-badge.purple{border:1px solid rgba(124,107,255,0.4);color:var(--accent2)}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.project-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:all 0.3s;position:relative;overflow:hidden}
+.project-card:hover{transform:translateY(-3px)}
+.project-card:hover.ai{border-color:rgba(124,107,255,0.4)}
+.project-card:hover.sw{border-color:rgba(0,229,160,0.4)}
+.project-card:hover.cy{border-color:rgba(255,107,107,0.4)}
+.project-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.project-card.ai::after{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.project-card.sw::after{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.project-card.cy::after{background:linear-gradient(90deg,var(--accent3),var(--accent2))}
+.project-card:hover::after{transform:scaleX(1)}
+.project-num{font-family:var(--mono);font-size:42px;font-weight:700;color:rgba(255,255,255,0.04);line-height:1;margin-bottom:-0.5rem}
+.proj-icon{font-size:22px;margin-bottom:0.7rem;display:block}
+.proj-icon.ai{color:var(--accent2)}
+.proj-icon.sw{color:var(--accent)}
+.proj-icon.cy{color:var(--accent3)}
+.project-card h3{font-family:var(--mono);font-size:14px;font-weight:700;margin-bottom:0.6rem;color:var(--text)}
+.project-card p{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+.tech-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tech-tag{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:4px}
+.tech-tag.ai{background:rgba(124,107,255,0.1);color:var(--accent2);border:1px solid rgba(124,107,255,0.2)}
+.tech-tag.sw{background:rgba(0,229,160,0.08);color:var(--accent);border:1px solid rgba(0,229,160,0.2)}
+.tech-tag.cy{background:rgba(255,107,107,0.08);color:var(--accent3);border:1px solid rgba(255,107,107,0.2)}
+.domain-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:100px;margin-bottom:0.5rem}
+.domain-badge.ai{background:rgba(124,107,255,0.12);color:var(--accent2);border:1px solid rgba(124,107,255,0.25)}
+.domain-badge.sw{background:rgba(0,229,160,0.08);color:var(--accent);border:1px solid rgba(0,229,160,0.2)}
+.domain-badge.cy{background:rgba(255,107,107,0.08);color:var(--accent3);border:1px solid rgba(255,107,107,0.2)}
+
+.exp-list{display:flex;flex-direction:column;gap:1.25rem}
+.exp-item{display:grid;grid-template-columns:190px 1fr;gap:2rem;padding:1.75rem;background:var(--card-bg);border:1px solid var(--border);border-radius:12px;transition:border-color 0.2s}
+.exp-item:hover{border-color:rgba(0,229,160,0.2)}
+.exp-meta{border-right:1px solid var(--border);padding-right:2rem}
+.exp-icon{font-size:20px;color:var(--accent);margin-bottom:0.6rem;display:block}
+.exp-role{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.4rem}
+.exp-org{font-size:13px;font-weight:500;color:var(--text);margin-bottom:0.2rem}
+.exp-period{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.exp-desc{font-size:13.5px;color:var(--muted);line-height:1.8}
+.exp-desc strong{color:var(--text)}
+
+.community-card{background:linear-gradient(135deg,rgba(0,229,160,0.05),rgba(124,107,255,0.05));border:1px solid rgba(0,229,160,0.18);border-radius:16px;padding:2.75rem;position:relative;overflow:hidden}
+.q-mark{position:absolute;top:-1rem;left:2rem;font-size:9rem;font-family:var(--mono);color:rgba(0,229,160,0.05);line-height:1;pointer-events:none}
+.community-card h3{font-family:var(--mono);font-size:17px;font-weight:700;margin-bottom:0.9rem;color:var(--text)}
+.community-card p{font-size:14.5px;color:var(--muted);max-width:660px;line-height:1.85;margin-bottom:1.25rem}
+.comm-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.25);padding:8px 18px;border-radius:100px;font-family:var(--mono);font-size:11px;color:var(--accent)}
+
+.transcript-section{margin-top:2rem}
+.transcript-year{margin-bottom:2rem}
+.year-header{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem}
+.year-header::after{content:'';flex:1;height:1px;background:var(--border)}
+.course-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:8px;margin-bottom:4px;transition:background 0.2s;font-size:13px}
+.course-row:hover{background:var(--card-bg)}
+.course-name{color:var(--muted);flex:1}
+.course-grade{font-family:var(--mono);font-weight:700;font-size:13px;min-width:36px;text-align:right}
+.grade-high{color:var(--accent)}
+.grade-mid{color:#f0c040}
+.grade-low{color:var(--muted)}
+.merit-tag{font-family:var(--mono);font-size:9px;padding:2px 8px;background:rgba(0,229,160,0.1);color:var(--accent);border-radius:100px;border:1px solid rgba(0,229,160,0.25);margin-left:8px}
+.avg-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid var(--border);margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.avg-row span:last-child{color:var(--text);font-weight:700}
+
+.contact-inner{text-align:center;padding:4rem 2rem}
+.contact-inner p{color:var(--muted);max-width:500px;margin:0 auto 2.25rem;font-size:0.97rem}
+.contact-details{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-bottom:2.25rem}
+.contact-detail{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.contact-detail i{color:var(--accent);font-size:18px}
+.contact-detail a{color:var(--muted);text-decoration:none;transition:color 0.2s}
+.contact-detail a:hover{color:var(--accent)}
+
+footer{border-top:1px solid var(--border);padding:1.75rem 4rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+@media(max-width:768px){
+  .hero{padding:6rem 1.5rem 3rem}
+  section{padding:4rem 1.5rem}
+  .about-grid,.exp-item{grid-template-columns:1fr}
+  .interests-grid{grid-template-columns:1fr}
+  .exp-meta{border-right:none;border-bottom:1px solid var(--border);padding-right:0;padding-bottom:1rem}
+  .nav-links{display:none}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">STN.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#interests">interests</a></li>
+    <li><a href="#achievements">awards</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#transcript">transcript</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="glow1"></div><div class="glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">BSc Computer Science &amp; IT — UKZN · 2025</div>
+    <h1 class="hero-name">Sibulelo<br><span>Thabiso</span> Ndlovu</h1>
+    <p class="hero-sub">// Honours Student · University of KwaZulu-Natal</p>
+    <p class="hero-title">A Computer Science graduate specialising in AI, software development, and cybersecurity. Dean's Commendation recipient. Golden Key member. Community builder.</p>
+    <div class="hero-pills">
+      <span class="pill green"><i class="ti ti-brain" aria-hidden="true"></i>AI &amp; Machine Learning</span>
+      <span class="pill"><i class="ti ti-code" aria-hidden="true"></i>Software Development</span>
+      <span class="pill red"><i class="ti ti-shield-lock" aria-hidden="true"></i>Cybersecurity</span>
+      <span class="pill"><i class="ti ti-key" aria-hidden="true"></i>Golden Key Member</span>
+      <span class="pill green"><i class="ti ti-award" aria-hidden="true"></i>Dean's Commendation ×2</span>
+    </div>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary"><i class="ti ti-terminal-2" aria-hidden="true"></i>View Projects</a>
+      <a href="#contact" class="btn btn-outline"><i class="ti ti-send" aria-hidden="true"></i>Get In Touch</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="section-label">// 01 — about</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Sibulelo Thabiso Ndlovu</strong>, a Computer Science graduate from the <strong>University of KwaZulu-Natal</strong>, currently pursuing my <strong>Honours in Computer Science</strong>. I completed my BSc in Computer Science and Information Technology in <strong>December 2025</strong> with a qualification average of <strong>71%</strong>.</p>
+      <p>My academic path reflects a deep commitment to core CS fundamentals — spanning data structures, algorithms, AI, NLP, software design, and mathematical modelling. I'm passionate about building systems that are intelligent, robust, and impactful.</p>
+      <p>Beyond academics, I actively contribute to my university community as a <strong>demonstrator and class representative</strong>, and have extended that spirit of service to high school students navigating their future paths.</p>
+      <div class="ukzn-badge">
+        <i class="ti ti-building-community" aria-hidden="true"></i>
+        <div class="ukzn-text"><strong>University of KwaZulu-Natal</strong>BSc CS &amp; IT · NQF Level 7 · Completed 2025</div>
+      </div>
+    </div>
+    <div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-num">71%</div><div class="stat-label">Qualification Avg</div></div>
+        <div class="stat-card"><div class="stat-num">2×</div><div class="stat-label">Dean's Commendation</div></div>
+        <div class="stat-card"><div class="stat-num">384</div><div class="stat-label">Credits Completed</div></div>
+        <div class="stat-card"><div class="stat-num">4+</div><div class="stat-label">Merits Earned</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="interests">
+  <div class="section-label">// 02 — specialisations</div>
+  <h2 class="section-title">Areas of Focus</h2>
+  <div class="interests-grid">
+    <div class="interest-card ai">
+      <i class="ti ti-brain int-icon ai" aria-hidden="true"></i>
+      <h3>AI &amp; Machine Learning</h3>
+      <p>Passionate about building intelligent systems — from NLP pipelines and AI agents to data-driven tools. Coursework and projects have given me hands-on experience in applied AI.</p>
+      <div class="relevant-courses">
+        <span class="course-tag ai">Artificial Intelligence</span>
+        <span class="course-tag ai">Natural Language Processing</span>
+        <span class="course-tag ai">Statistical Methods</span>
+        <span class="course-tag ai">Data Structures</span>
+      </div>
+    </div>
+    <div class="interest-card sw">
+      <i class="ti ti-layers-subtract int-icon sw" aria-hidden="true"></i>
+      <h3>Software Development</h3>
+      <p>Strong foundation in software design principles, OOP, advanced programming, and systems architecture. I enjoy building clean, maintainable, and scalable solutions.</p>
+      <div class="relevant-courses">
+        <span class="course-tag sw">Software Design</span>
+        <span class="course-tag sw">OOP</span>
+        <span class="course-tag sw">Advanced Programming</span>
+        <span class="course-tag sw">Database Systems</span>
+        <span class="course-tag sw">Computer Organisation</span>
+      </div>
+    </div>
+    <div class="interest-card cy">
+      <i class="ti ti-shield-lock int-icon cy" aria-hidden="true"></i>
+      <h3>Cybersecurity</h3>
+      <p>Fascinated by the theory and practice of secure systems. Computer systems, architecture, and theory of computation form the bedrock of security-minded thinking.</p>
+      <div class="relevant-courses">
+        <span class="course-tag cy">Computer Systems</span>
+        <span class="course-tag cy">Theory of Computation</span>
+        <span class="course-tag cy">Computer Organisation</span>
+        <span class="course-tag cy">Foundations of CS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="achievements">
+  <div class="section-label">// 03 — achievements</div>
+  <h2 class="section-title">Honours &amp; Recognition</h2>
+  <div class="achieve-grid">
+    <div class="achieve-card green">
+      <i class="ti ti-medal achieve-icon" aria-hidden="true"></i>
+      <h3>Dean's Commendation ×2</h3>
+      <p>Awarded for outstanding academic performance in Semester 2 of 2023 (avg 79%) and Semester 1 of 2024 (avg 76%).</p>
+      <span class="achieve-badge green">Dec 2023 &amp; Jul 2024</span>
+    </div>
+    <div class="achieve-card purple">
+      <i class="ti ti-key achieve-icon" aria-hidden="true"></i>
+      <h3>Golden Key International Society</h3>
+      <p>Member of the Golden Key International Honour Society — reserved for top-performing students globally in higher education.</p>
+      <span class="achieve-badge purple">International Member</span>
+    </div>
+    <div class="achieve-card green">
+      <i class="ti ti-device-desktop-code achieve-icon" aria-hidden="true"></i>
+      <h3>Merit — Computer Programming</h3>
+      <p>Certificate of Merit for COMP102P2 with a grade of 84% — recognising exceptional performance in programming fundamentals.</p>
+      <span class="achieve-badge green">84% · 2023 Sem 2</span>
+    </div>
+    <div class="achieve-card green">
+      <i class="ti ti-math-function achieve-icon" aria-hidden="true"></i>
+      <h3>Merit — Calculus &amp; Linear Algebra</h3>
+      <p>Certificate of Merit in MATH140P1 (Calculus and Linear Algebra, 75%) — the mathematical backbone of AI and ML.</p>
+      <span class="achieve-badge green">75% · 2024 Sem 1</span>
+    </div>
+    <div class="achieve-card green">
+      <i class="ti ti-vector-bezier achieve-icon" aria-hidden="true"></i>
+      <h3>Merit — Mechanics</h3>
+      <p>Certificate of Merit in MATH235P1 (Mechanics) with a grade of 84% — demonstrating top-level analytical reasoning.</p>
+      <span class="achieve-badge green">84% · 2024 Sem 1</span>
+    </div>
+    <div class="achieve-card purple">
+      <i class="ti ti-users-group achieve-icon" aria-hidden="true"></i>
+      <h3>Certificate of Appreciation</h3>
+      <p>Recognised for guiding Grade 12 learners at Colenso Combined School through higher education applications with Standard Bank support.</p>
+      <span class="achieve-badge purple">Community Service</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="section-label">// 04 — projects</div>
+  <h2 class="section-title">What I've Built</h2>
+  <div class="projects-grid">
+    <div class="project-card sw">
+      <div class="project-num">01</div>
+      <span class="domain-badge sw"><i class="ti ti-code" aria-hidden="true"></i>Software Dev</span>
+      <i class="ti ti-device-gamepad-2 proj-icon sw" aria-hidden="true"></i>
+      <h3>C++ Quiz Game</h3>
+      <p>An interactive terminal-based quiz game demonstrating strong command of C++ fundamentals — object-oriented design, control flow, data structures, and user interaction logic.</p>
+      <div class="tech-tags">
+        <span class="tech-tag sw">C++</span>
+        <span class="tech-tag sw">OOP</span>
+        <span class="tech-tag sw">CLI</span>
+        <span class="tech-tag sw">Data Structures</span>
+      </div>
+    </div>
+    <div class="project-card ai">
+      <div class="project-num">02</div>
+      <span class="domain-badge ai"><i class="ti ti-brain" aria-hidden="true"></i>AI / NLP</span>
+      <i class="ti ti-message-chatbot proj-icon ai" aria-hidden="true"></i>
+      <h3>Customer Service Chatbot</h3>
+      <p>A conversational AI system built to handle customer queries — leveraging NLP concepts from coursework to understand intent, route requests, and generate contextual responses.</p>
+      <div class="tech-tags">
+        <span class="tech-tag ai">Python</span>
+        <span class="tech-tag ai">NLP</span>
+        <span class="tech-tag ai">Intent Detection</span>
+        <span class="tech-tag ai">AI</span>
+      </div>
+    </div>
+    <div class="project-card ai">
+      <div class="project-num">03</div>
+      <span class="domain-badge ai"><i class="ti ti-brain" aria-hidden="true"></i>AI Agents</span>
+      <i class="ti ti-chart-dots-3 proj-icon ai" aria-hidden="true"></i>
+      <h3>DS Vibe-Coded Agent Assistant</h3>
+      <p>A Data Science tool combining vibe-coding principles with a tool-enhanced, agent-based AI architecture — enabling autonomous data exploration, analysis, and insight generation workflows.</p>
+      <div class="tech-tags">
+        <span class="tech-tag ai">Python</span>
+        <span class="tech-tag ai">LLM</span>
+        <span class="tech-tag ai">AI Agents</span>
+        <span class="tech-tag ai">Data Science</span>
+        <span class="tech-tag ai">Tool Use</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience">
+  <div class="section-label">// 05 — experience</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-meta">
+        <i class="ti ti-keyboard exp-icon" aria-hidden="true"></i>
+        <div class="exp-role">Demonstrator</div>
+        <div class="exp-org">Computer Literacy</div>
+        <div class="exp-period">UKZN</div>
+      </div>
+      <div class="exp-desc">Facilitated practical Computer Literacy sessions for students, helping them build foundational digital and computing skills. Responsible for <strong>explaining technical concepts, guiding hands-on exercises, and providing individual academic support</strong> in a lab environment.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <i class="ti ti-atom-2 exp-icon" aria-hidden="true"></i>
+        <div class="exp-role">Demonstrator</div>
+        <div class="exp-org">Mechanics</div>
+        <div class="exp-period">UKZN</div>
+      </div>
+      <div class="exp-desc">Served as demonstrator for Mechanics — a subject in which I personally earned a <strong>Certificate of Merit (84%)</strong>. Supported students in bridging theory and practice through guided problem-solving and demonstrations of physical principles.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <i class="ti ti-chart-scatter exp-icon" aria-hidden="true"></i>
+        <div class="exp-role">Class Representative</div>
+        <div class="exp-org">Mathematical Modelling</div>
+        <div class="exp-period">UKZN</div>
+      </div>
+      <div class="exp-desc">Elected Class Representative for Mathematical Modelling (MATH246P2), acting as the <strong>formal liaison between students and the faculty</strong>. Communicated concerns, coordinated feedback channels, and helped foster a productive academic environment for the cohort.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="transcript">
+  <div class="section-label">// 06 — academic record</div>
+  <h2 class="section-title">Transcript Highlights</h2>
+  <div class="transcript-section">
+
+    <div class="transcript-year">
+      <div class="year-header">2023 — CS &amp; IT · Sem 2 <i class="ti ti-medal" style="color:var(--accent);font-size:14px" aria-hidden="true"></i> Dean's Commendation</div>
+      <div class="course-row"><span class="course-name">COMP102P2 — Computer Programming</span><span><span class="merit-tag">Merit</span></span><span class="course-grade grade-high">84%</span></div>
+      <div class="course-row"><span class="course-name">COMP107P2 — Foundations of Computer Science</span><span></span><span class="course-grade grade-high">84%</span></div>
+      <div class="course-row"><span class="course-name">MATH130P2 — Introduction to Calculus</span><span></span><span class="course-grade grade-mid">73%</span></div>
+      <div class="course-row"><span class="course-name">STAT140P2 — Statistical Methods</span><span></span><span class="course-grade grade-mid">75%</span></div>
+      <div class="avg-row"><span>Weighted Average</span><span>79%</span></div>
+    </div>
+
+    <div class="transcript-year">
+      <div class="year-header">2024 — CS &amp; IT · Sem 1 <i class="ti ti-medal" style="color:var(--accent);font-size:14px" aria-hidden="true"></i> Dean's Commendation</div>
+      <div class="course-row"><span class="course-name">COMP200P1 — Object-Oriented Programming</span><span></span><span class="course-grade grade-mid">71%</span></div>
+      <div class="course-row"><span class="course-name">MATH140P1 — Calculus and Linear Algebra</span><span><span class="merit-tag">Merit</span></span><span class="course-grade grade-mid">75%</span></div>
+      <div class="course-row"><span class="course-name">MATH235P1 — Mechanics</span><span><span class="merit-tag">Merit</span></span><span class="course-grade grade-high">84%</span></div>
+      <div class="course-row"><span class="course-name">STAT221P1 — Sampling &amp; Nonparametric Methods</span><span></span><span class="course-grade grade-mid">73%</span></div>
+      <div class="avg-row"><span>Weighted Average</span><span>76%</span></div>
+    </div>
+
+    <div class="transcript-year">
+      <div class="year-header">2025 — CS &amp; IT · Final Year</div>
+      <div class="course-row"><span class="course-name">COMP301P2 — Software Design</span><span></span><span class="course-grade grade-mid">72%</span></div>
+      <div class="course-row"><span class="course-name">COMP304P2 — Artificial Intelligence</span><span></span><span class="course-grade grade-mid">72%</span></div>
+      <div class="course-row"><span class="course-name">COMP313P1 — Computer Systems</span><span></span><span class="course-grade grade-mid">67%</span></div>
+      <div class="course-row"><span class="course-name">COMP314P2 — Theory of Computation</span><span></span><span class="course-grade grade-mid">69%</span></div>
+      <div class="course-row"><span class="course-name">COMP315P1 — Advanced Programming</span><span></span><span class="course-grade grade-mid">71%</span></div>
+      <div class="course-row"><span class="course-name">COMP316P1 — Natural Language Processing</span><span></span><span class="course-grade grade-mid">56%</span></div>
+      <div class="course-row"><span class="course-name">COMP306P1 — Database Systems</span><span></span><span class="course-grade grade-mid">69%</span></div>
+      <div class="avg-row"><span>Qualification Average</span><span>71%</span></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="community">
+  <div class="section-label">// 07 — community</div>
+  <h2 class="section-title">Giving Back</h2>
+  <div class="community-card">
+    <div class="q-mark">"</div>
+    <h3>Empowering the Next Generation</h3>
+    <p>As part of a community outreach initiative supported by <strong style="color:var(--text)">Standard Bank representatives</strong>, I volunteered at <strong style="color:var(--text)">Colenso Combined School</strong> to help Grade 12 learners navigate the higher education application process — from selecting institutions to preparing documentation and understanding bursary options.</p>
+    <p>This work reflects my belief that <strong style="color:var(--text)">access to knowledge should not be a privilege</strong>. I was proud to receive a Certificate of Appreciation for this contribution.</p>
+    <div class="comm-badge"><i class="ti ti-certificate" aria-hidden="true"></i>Certificate of Appreciation — Colenso Combined School</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center;display:flex">// 08 — contact</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:1rem">Let's Connect</h2>
+    <p>Open to Honours research collaborations, graduate opportunities, internships in AI/ML, software engineering, or cybersecurity, and conversations about impact-driven tech.</p>
+    <div class="contact-details">
+      <div class="contact-detail"><i class="ti ti-mail" aria-hidden="true"></i><a href="mailto:222079809@stu.ukzn.ac.za">222079809@stu.ukzn.ac.za</a></div>
+      <div class="contact-detail"><i class="ti ti-phone" aria-hidden="true"></i><a href="tel:0601215757">060 121 5757</a></div>
+      <div class="contact-detail"><i class="ti ti-brand-linkedin" aria-hidden="true"></i><a href="https://www.linkedin.com/in/sibulelo-ndlovu-0ba9bb2bb" target="_blank">LinkedIn Profile</a></div>
+    </div>
+    <div class="cta-row" style="justify-content:center">
+      <a href="mailto:222079809@stu.ukzn.ac.za" class="btn btn-primary"><i class="ti ti-mail" aria-hidden="true"></i>Send an Email</a>
+      <a href="https://www.linkedin.com/in/sibulelo-ndlovu-0ba9bb2bb" class="btn btn-outline"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Sibulelo Thabiso Ndlovu</span>
+  <span>BSc CS &amp; IT · UKZN · Honours · Golden Key Member</span>
+</footer>
+
+</body>
+</html>
