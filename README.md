@@ -1,7 +1,7 @@
 ## 👋 About Me
 
 I am a Computer Science graduate from the University of KwaZulu-Natal, currently pursuing Honours. 
-My interests lie in Artificial Intelligence, software engineering, and secure systems.
+My interests lie in Artificial Intelligence & Machine Learning , software development, and CyberSecurity.
 
 - 🎓 BSc Computer Science & IT (UKZN)
 - 🏅 Dean’s Commendation (×2)
